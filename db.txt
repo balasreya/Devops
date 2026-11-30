@@ -1,0 +1,11 @@
+APP_PORT=8080
+DEBUG=false
+DB_HOST=db
+DB_PASSWORD=example-only-placeholder
+
+APP_PORT=8080
+DEBUG=false
+DB_HOST=mysql-blog
+DB_USER=bloguser
+DB_PASSWORD=BlogPass123!
+DB_NAME=blog_project
