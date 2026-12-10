@@ -45,11 +45,11 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }}
+          tags: thummachinnapareddy/epita-flask:${{ github.sha }}
 
       - name: Pull image and show digest
         env:
-          IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/epita-flask:${{ github.sha }}
+          IMAGE: thummachinnapareddy/epita-flask:${{ github.sha }}
         run: |
           docker pull "$IMAGE"
           docker image inspect "$IMAGE" --format='{{index .RepoDigests 0}}'
