@@ -8,3 +8,8 @@
 | no-host.env.example (DB_HOST removed) | DB_HOST is missing or empty | 1 |
 
 No password values appear in any output.
+## Step 4: Failing GitHub Actions run
+https://github.com/balasreya/Devops/actions/runs/48521034563
+
+## Step 5: Passing GitHub Actions run
+https://github.com/balasreya/Devops/actions/runs/48521584414
