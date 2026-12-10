@@ -27,3 +27,5 @@ jobs:
           MYSQL_ROOT_PASSWORD: ci-placeholder
           APP_PORT: "8000"
         run: docker compose config --quiet
+      - name: Show image digest
+        run: docker image inspect "$IMAGE" --format='{{index .RepoDigests 0}}'
