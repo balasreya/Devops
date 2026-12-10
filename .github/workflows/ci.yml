@@ -21,10 +21,9 @@ jobs:
 
       - run: python -m pip install pytest Flask PyMySQL
       - run: python -m pytest -v
-
       - name: Check Compose file
         env:
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
-          APP_PORT: ${{ vars.APP_PORT }}
+          DB_PASSWORD: ci-placeholder
+          MYSQL_ROOT_PASSWORD: ci-placeholder
+          APP_PORT: "8000"
         run: docker compose config --quiet
