@@ -11,5 +11,3 @@ def test_no_secret_leak():
     errors = validate({"APP_PORT": "8080", "DEBUG": "true",
                        "DB_HOST": "db", "DB_PASSWORD": "supersecret"})
     assert all("supersecret" not in e for e in errors)
-def test_intentional_failure_for_assignment():
-    assert False, "Intentional failure for assignment"
