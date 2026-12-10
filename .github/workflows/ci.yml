@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [meeting5-container-security]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest Flask PyMySQL
+      - run: python -m pytest -v
+      - name: Check Compose file
+        env:
+          DB_PASSWORD: ci-placeholder
+          MYSQL_ROOT_PASSWORD: ci-placeholder
+        run: docker compose config --quiet
